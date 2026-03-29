@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invisible Lifeline - IIT Jodhpur</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    /* Full-screen intro slide */
+    .intro-slide {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #111 0%, #222 100%);
+      color: white;
+      text-align: center;
+      animation: slideInUp 1s ease-out;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .intro-slide h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .intro-slide p {
+      font-size: 1.5rem;
+      color: #ccc;
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(20px); }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Full-screen sections */
+    .section {
+      height: 100vh;
+      display: flex;
+      background: white;
+      overflow: hidden;
+      opacity: 0;
+      animation: slideIn 0.8s ease-out forwards;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .section:nth-child(even) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .image-wrapper {
+      flex: 0 0 70%;
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+    }
+
+    .content-wrapper {
+      flex: 0 0 30%;
+      padding: 40px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: white;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar styling */
+    .content-wrapper::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .content-wrapper::-webkit-scrollbar-track {
+      background: #f5f5f5;
+    }
+
+    .content-wrapper::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 3px;
+    }
+
+    .content-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .highlight {
+      font-weight: 700;
+      color: #0077cc;
+      background: rgba(0, 119, 204, 0.15);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .reference {
+      color: #999;
+      font-size: 0.95rem;
+    }
+
+    .interview {
+      background: #eef6ff;
+      padding: 20px 22px;
+      border-left: 5px solid #0077cc;
+      border-radius: 5px;
+      font-style: italic;
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+
+    .interview b {
+      color: #111;
+      font-style: normal;
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .interview i {
+      color: #999;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: #777;
+      background: #111;
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+    }
+
+    footer p {
+      font-size: 1.3rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .image-wrapper {
+        flex: 0 0 65%;
+      }
+
+      .content-wrapper {
+        flex: 0 0 35%;
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        min-height: auto;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .image-wrapper {
+        flex: 0 0 50vh;
+        width: 100%;
+      }
+
+      .content-wrapper {
+        flex: 1;
+        padding: 30px 20px;
+      }
+
+      .intro-slide h1 {
+        font-size: 2.5rem;
+      }
+
+      .intro-slide p {
+        font-size: 1.2rem;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .caption {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .intro-slide h1 {
+        font-size: 2rem;
+      }
+
+      .intro-slide p {
+        font-size: 1rem;
+      }
+
+      .image-wrapper {
+        flex: 0 0 40vh;
+      }
+
+      .content-wrapper {
+        padding: 20px 15px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .caption {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="intro-slide">
+  <h1>Invisible Lifeline</h1>
+  <p>From Canal to Campus: The Hidden Hydrology of IIT Jodhpur</p>
+  <div class="scroll-indicator">↓ Scroll to explore</div>
+</div>
+
+<!-- 1 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="1.jpg" alt="IIT Jodhpur Desert">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      Located in an arid desert region with annual rainfall of just <span class="highlight">150-200mm</span>, IIT Jodhpur depends entirely on <span class="highlight">engineered water systems</span> rather than natural availability. The campus sits in Rajasthan's harsh climate, where groundwater is predominantly saline and unsuitable for consumption. This remote location demanded innovative infrastructure solutions from the very beginning.<br><br><span class="reference"><strong>Reference:</strong> India Meteorological Department, Rajasthan Climate Data</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="2.png" alt="Indira Gandhi Canal">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      The <span class="highlight">Indira Gandhi Canal</span> (formerly Rajasthan Canal) is a 445 km irrigation canal that carries water from the <span class="highlight">Sutlej-Beas river system</span> via Harike Barrage into Rajasthan. Completed in 1975, this engineering marvel channels water over 600km from Punjab into the heart of the Thar Desert. It remains one of India's longest canal systems and is critical infrastructure supporting thousands of institutions, industries, and communities across the region.<br><br><span class="reference"><strong>Reference:</strong> Ministry of Water Resources & AIBP (Accelerated Irrigation Benefit Programme)</span>
+    </div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="section">
+  <div class="image-wrapper">
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="31.webp" alt="Kaylana Lake">
+      </div>
+      <div class="gallery-item">
+        <img src="32.avif" alt="Takhat Sagar">
+      </div>
+      <div class="gallery-item">
+        <img src="33.jpg" alt="Surpura Dam">
+      </div>
+    </div>
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      Water is stored in major reservoirs including <b>Kaylana Lake</b> (established 1872), <b>Takhat Sagar</b>, and <b>Surpura Dam</b> before distribution to Jodhpur city and surrounding areas. These storage systems buffer seasonal variations and ensure year-round water availability. Kaylana Lake alone has a storage capacity of 12.71 million cubic meters and serves as a crucial water source for over 1 million residents in Jodhpur.<br><br><span class="reference"><strong>Reference:</strong> Jodhpur Development Authority (JDA) & Public Health Engineering Department Records</span>
+    </div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="4.webp" alt="Pipelines">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      The <span class="highlight">Public Health Engineering Department (PHED)</span> Rajasthan operates an extensive network of pipelines stretching over 500+ km across the Jodhpur district. This network distributes treated water from reservoirs to institutions like IIT Jodhpur, residential areas, and commercial establishments. The system includes multiple pumping stations and treatment facilities maintaining consistent pressure and water quality standards. PHED manages one of India's most challenging water distribution systems in an arid region.<br><br><span class="reference"><strong>Reference:</strong> PHED Rajasthan Annual Report</span>
+    </div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="5.jpg" alt="Campus Infrastructure">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      On campus, water is received and stored in <span class="highlight">overhead tanks and underground reservoirs</span> with a combined capacity of several thousand cubic meters. Advanced <span class="highlight">water treatment facilities</span> including filtration, sedimentation, and chlorination systems ensure water safety for 5,000+ students and staff. Distribution through separate networks serves academic buildings, hostels, laboratories, and recreational facilities. IIT Jodhpur operates smart monitoring systems to track consumption and detect leaks in real-time.<br><br><span class="reference"><strong>Reference:</strong> IIT Jodhpur Campus Infrastructure & Sustainability Report</span>
+    </div>
+  </div>
+</div>
+
+<!-- Interview 1 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="interview1.jpeg" alt="Kuldeep (B22CI021)">
+  </div>
+  <div class="content-wrapper">
+    <div class="interview">
+      <b>Interview: Kuldeep (B22CI021)</b><br>
+      "Water infrastructure at IIT Jodhpur remains a silent utility until a canal dry or a clogged RO filter breaks the illusion of an infinite desert supply. These disruptions transform a background service into a visible engineering feat, highlighting our absolute reliance on the 600km Rajiv Gandhi Lift Canal. We transition from mindless consumption to an acute awareness of the filtration, recycling, and storage required to sustain life in the Thar. The tap's failure is the only time we truly "see" the pipes."<br><br>
+      <!-- <i>[Campus Water Management Division, IIT Jodhpur]</i> -->
+    </div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="6.jpg" alt="Planning">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      Campus planning and design assume <span class="highlight">continuous external water supply</span> from PHED infrastructure. Initial surveys identified that groundwater in the region is <span class="highlight">saline and brackish</span> (500-2000 ppm TDS), making it unsuitable for potable use. This forces complete dependence on treated surface water from canal systems. The institution was designed around this constraint, with no provisions for groundwater harvesting as a primary source. Alternative water sources remain supplementary at best.<br><br><span class="reference"><strong>Reference:</strong> Hydrogeological Survey of India (GSI) & Campus Master Plan 2015</span>
+    </div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="7.jpeg" alt="Risk">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      The water system remains acutely <span class="highlight">vulnerable to multiple disruptions</span>. Canal maintenance shutdowns occur annually (typically 2-3 months), canal breaches during heavy rains can halt supply for weeks, and droughts have reduced allocations by 30-40% in previous years. Pipeline failures due to age and corrosion cause frequent interruptions. Climate change is intensifying these pressures, with irregular monsoons affecting upstream storage. The region witnessed severe water crisis in 2018 when allocation dropped to critical levels.<br><br><span class="reference"><strong>Reference:</strong> Ministry of Water Resources Climate Impact Study 2022; Rajasthan Water Crisis Report 2018</span>
+    </div>
+  </div>
+</div>
+
+<!-- 8
+<div class="section">
+  <div class="image-wrapper">
+    <img src="image8.jpg" alt="Daily Life">
+  </div>
+  <div class="caption">
+    Water becomes <span class="highlight">invisible in daily life</span>, used without awareness of its complex journey.
+  </div>
+</div> -->
+
+<!-- Interview 2 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="interview2.jpeg" alt="Mukund Gupta (B22CS086)">
+  </div>
+  <div class="content-wrapper">
+    <div class="interview">
+      <b>Interview: Mukund Gupta (B22CS086)</b><br>
+      "IIT Jodhpur is purposefully designed to operate in a severely water-scarce desert environment. While it relies heavily on the Indira Gandhi Canal for its primary supply, the campus operates with a "net-zero water" philosophy, utilizing extensive recycling and rainwater harvesting. During severe regional shortages, the institute leverages these backup systems to drastically reduce its own consumption, ethically prioritizing the essential water needs of the surrounding, more vulnerable communities."<br><br>
+      <!-- <i>[Anonymous Student, IIT Jodhpur, 2024]</i> -->
+    </div>
+  </div>
+</div>
+
+<!-- 9 -->
+<div class="section">
+  <div class="image-wrapper">
+    <img src="9.png" alt="Conclusion">
+  </div>
+  <div class="content-wrapper">
+    <div class="caption">
+      IIT Jodhpur is sustained by a <span class="highlight">vast engineered water network</span> spanning from distant river systems through reservoirs, canals, pumping stations, and treatment plants—making this invisible infrastructure absolutely essential to everyday life on campus. The 500+ km pipeline network, multiple storage facilities, and continuous maintenance operations work silently to deliver water to 5,000+ residents. Yet few truly comprehend the complexity and fragility of this system. Climate uncertainty, aging infrastructure, and growing demand present ongoing challenges that demand innovative solutions and conscious conservation.<br><br><strong>Key Insights:</strong> Infrastructure becomes invisible when it works seamlessly—but its absence is catastrophic.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom: 40px;">
+    
+  </div>
+  <div style="margin-top: 40px; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto; font-size: 0.95rem; line-height: 1.8;">
+    <h3 style="text-align: center; margin-bottom: 25px; font-size: 1.3rem;">Key References & Sources</h3>
+    <ul style="list-style: none; padding: 0; column-count: 2; column-gap: 30px; color: #aaa;">
+      <li style="margin-bottom: 12px;">• India Meteorological Department - Rajasthan Climate Data</li>
+      <li style="margin-bottom: 12px;">• Ministry of Water Resources - Indira Gandhi Canal Project</li>
+      <li style="margin-bottom: 12px;">• PHED Rajasthan - Water Distribution Annual Report</li>
+      <li style="margin-bottom: 12px;">• IIT Jodhpur Infrastructure & Sustainability Report</li>
+      <li style="margin-bottom: 12px;">• Hydrogeological Survey of India (GSI) - Groundwater Assessment</li>
+      <li style="margin-bottom: 12px;">• Accelerated Irrigation Benefit Programme (AIBP)</li>
+      <li style="margin-bottom: 12px;">• Rajasthan Water Crisis Report 2018</li>
+      <li style="margin-bottom: 12px;">• Ministry of Water Resources Climate Impact Study 2022</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observerOptions = {
+    threshold: 0.3,
+    rootMargin: '0px'
+  };
+
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+      }
+    });
+  }, observerOptions);
+
+  // Observe all sections
+  document.querySelectorAll('.section').forEach(section => {
+    section.style.opacity = '0';
+    observer.observe(section);
+  });
+</script>
+
+</body>
+</html>
